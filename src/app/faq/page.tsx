@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
 
 export const metadata: Metadata = {
   title: "FAQ | Sleep Cycle Calculator Frequently Asked Questions",
@@ -146,6 +147,11 @@ export default function FAQPage() {
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <Breadcrumb items={breadcrumbItems} />
 
+            {/* Top Ad Slot */}
+            <div className="mt-8 mb-8">
+              <AdPlaceholder slot="faq-top" size="leaderboard" />
+            </div>
+
             <article className="mt-8">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6">
                 Frequently Asked Questions About Sleep Cycles
@@ -161,16 +167,21 @@ export default function FAQPage() {
 
               <div className="space-y-6">
                 {faqs.map((faq, index) => (
-                  <div
-                    key={index}
-                    className="p-6 rounded-xl bg-card border border-border hover:border-brand-purple/30 transition-colors"
-                  >
-                    <h2 className="text-lg font-semibold text-foreground mb-3">
-                      {faq.question}
-                    </h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {faq.answer}
-                    </p>
+                  <div key={index}>
+                    {/* Mid-article Ad Slot - after 7th FAQ */}
+                    {index === 7 && (
+                      <div className="mb-6">
+                        <AdPlaceholder slot="faq-mid" size="medium-rectangle" />
+                      </div>
+                    )}
+                    <div className="p-6 rounded-xl bg-card border border-border hover:border-brand-purple/30 transition-colors">
+                      <h2 className="text-lg font-semibold text-foreground mb-3">
+                        {faq.question}
+                      </h2>
+                      <p className="text-muted-foreground leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>

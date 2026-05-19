@@ -8,6 +8,8 @@ import { ModeToggle, Mode } from "@/components/ModeToggle";
 import { TimeInput } from "@/components/TimeInput";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { ResultList } from "@/components/ResultList";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import {
   calculateWakeUpTimes,
   calculateBedTimes,
@@ -200,6 +202,12 @@ export default function Home() {
   return (
     <>
       <Header />
+
+      {/* Top Ad Slot - Desktop Only */}
+      <div className="hidden md:block mt-4">
+        <AdPlaceholder slot="header-leaderboard" size="leaderboard" />
+      </div>
+
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden">
@@ -239,29 +247,36 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
               {/* Calculator Card */}
-              <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/5">
-                {/* Mode Toggle */}
-                <div className="mb-6">
-                  <ModeToggle mode={mode} onChange={handleModeChange} />
-                </div>
-
-                {/* Time Input Section */}
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                    <span className="text-muted-foreground font-medium">
-                      {getModeLabel()}
-                    </span>
-                    <TimeInput
-                      value={selectedTime}
-                      onChange={handleTimeChange}
-                    />
+              <ErrorBoundary>
+                <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/5">
+                  {/* Mode Toggle */}
+                  <div className="mb-6">
+                    <ModeToggle mode={mode} onChange={handleModeChange} />
                   </div>
 
-                  {/* Error Message */}
-                  {error && (
-                    <ErrorMessage message={error} onDismiss={() => setError(null)} />
-                  )}
+                  {/* Time Input Section */}
+                  <div className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                      <span className="text-muted-foreground font-medium">
+                        {getModeLabel()}
+                      </span>
+                      <TimeInput
+                        value={selectedTime}
+                        onChange={handleTimeChange}
+                      />
+                    </div>
+
+                    {/* Error Message */}
+                    {error && (
+                      <ErrorMessage message={error} onDismiss={() => setError(null)} />
+                    )}
+                  </div>
                 </div>
+              </ErrorBoundary>
+
+              {/* Mid-page Ad Slot */}
+              <div className="mt-8">
+                <AdPlaceholder slot="calculator-mid" size="medium-rectangle" />
               </div>
 
               {/* Results Section */}
@@ -320,6 +335,12 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      {/* Bottom Ad Slot */}
+      <div className="mb-8 px-4">
+        <AdPlaceholder slot="footer-leaderboard" size="leaderboard" />
+      </div>
+
       <Footer />
     </>
   );

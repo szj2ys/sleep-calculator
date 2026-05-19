@@ -90,6 +90,15 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Uncomment after AdSense approval
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+          crossOrigin="anonymous"
+        />
+        */}
+      </head>
       <body className="min-h-screen flex flex-col">{children}</body>
     </html>
   );

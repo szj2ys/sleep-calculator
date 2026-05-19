@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
 
 export const metadata: Metadata = {
   title: "Sleep Hygiene Tips | 10 Evidence-Based Tips for Better Sleep",
@@ -109,6 +110,11 @@ export default function TipsPage() {
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <Breadcrumb items={breadcrumbItems} />
 
+            {/* Top Ad Slot */}
+            <div className="mt-8 mb-8">
+              <AdPlaceholder slot="tips-top" size="leaderboard" />
+            </div>
+
             <article className="mt-8">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6">
                 Sleep Hygiene Tips: 10 Evidence-Based Strategies for Better Rest
@@ -123,6 +129,11 @@ export default function TipsPage() {
                 Implementing even a few of these strategies can significantly
                 improve your sleep quality and overall well-being.
               </p>
+
+              {/* Mid-article Ad Slot */}
+              <div className="my-8">
+                <AdPlaceholder slot="tips-mid" size="medium-rectangle" />
+              </div>
 
               <div className="space-y-8">
                 {sleepTips.map((tip) => (

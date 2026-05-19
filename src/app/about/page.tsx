@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
 
 export const metadata: Metadata = {
   title: "About Sleep Cycles | Understanding 90-Minute Sleep Science",
@@ -39,6 +40,11 @@ export default function AboutPage() {
 
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <Breadcrumb items={breadcrumbItems} />
+
+            {/* Top Ad Slot */}
+            <div className="mt-8 mb-8">
+              <AdPlaceholder slot="about-top" size="leaderboard" />
+            </div>
 
             <article className="mt-8 prose prose-lg dark:prose-invert max-w-none">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6">
@@ -90,6 +96,11 @@ export default function AboutPage() {
                 and emotional regulation. As the night progresses, the proportion
                 of REM sleep in each cycle increases, while deep sleep decreases.
               </p>
+
+              {/* Mid-article Ad Slot */}
+              <div className="my-8 not-prose">
+                <AdPlaceholder slot="about-mid" size="medium-rectangle" />
+              </div>
 
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-12 mb-4">
                 The 90-Minute Rule
