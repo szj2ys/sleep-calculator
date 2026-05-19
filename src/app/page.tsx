@@ -309,7 +309,7 @@ export default function Home() {
               {/* Nap Calculator Link */}
               <div className="mt-8 text-center">
                 <Link
-                  href="/nap-calculator"
+                  href="/nap"
                   className="inline-flex items-center gap-2 text-sm font-medium text-brand-purple hover:text-brand-blue transition-colors"
                 >
                   Looking for nap times?
