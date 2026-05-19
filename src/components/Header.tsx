@@ -67,11 +67,11 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-lg">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-[#0a0a0f]/80 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#3b82f6] text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3b82f6] text-white">
             <MoonIcon className="h-5 w-5" />
           </div>
           <span className="text-lg font-bold text-foreground tracking-tight">
@@ -85,7 +85,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm font-medium text-[#94a3b8] hover:text-foreground transition-colors duration-300"
             >
               {link.label}
             </Link>
@@ -97,18 +97,18 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-lg bg-[#7c3aed] px-4 py-2 text-sm font-medium text-white hover:bg-[#6d28d9] transition-colors"
+            className="inline-flex items-center justify-center rounded-lg bg-[#3b82f6] px-4 py-2 text-sm font-medium text-white hover:bg-[#2563eb] btn-interactive focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0f]"
           >
             Calculate Now
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button - 44px touch target */}
         <div className="flex md:hidden items-center gap-3">
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="touch-target flex items-center justify-center rounded-lg text-[#94a3b8] hover:text-foreground hover:bg-[#12121a] transition-colors duration-200"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -121,32 +121,56 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Full-screen overlay with backdrop-blur */}
       <div
-        className={`md:hidden border-t border-border bg-background transition-all duration-300 ease-in-out ${
-          mobileMenuOpen
-            ? "max-h-96 opacity-100"
-            : "max-h-0 opacity-0 overflow-hidden"
-        }`}
+        className={`
+          fixed inset-0 top-16 z-40 md:hidden
+          bg-[#0a0a0f]/95 backdrop-blur-xl
+          transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]
+          ${mobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+          }
+        `}
       >
-        <nav className="flex flex-col p-4 space-y-3">
-          {navLinks.map((link) => (
+        <nav className="flex flex-col p-6 space-y-2">
+          {navLinks.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-muted-foreground hover:text-foreground py-2 transition-colors"
+              className={`
+                text-lg font-medium text-[#94a3b8] hover:text-foreground
+                py-3 px-4 rounded-lg
+                hover:bg-[#12121a]
+                transition-all duration-300
+                ${mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}
+              `}
+              style={{
+                transitionDelay: mobileMenuOpen ? `${index * 50}ms` : "0ms",
+              }}
             >
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="inline-flex items-center justify-center rounded-lg bg-[#7c3aed] px-4 py-3 text-base font-medium text-white hover:bg-[#6d28d9] transition-colors mt-2"
+          <div
+            className={`
+              pt-4 mt-2 border-t border-white/[0.06]
+              transition-all duration-300
+              ${mobileMenuOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}
+            `}
+            style={{
+              transitionDelay: mobileMenuOpen ? `${navLinks.length * 50}ms` : "0ms",
+            }}
           >
-            Calculate Now
-          </Link>
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center w-full rounded-lg bg-[#3b82f6] px-4 py-3 text-base font-medium text-white hover:bg-[#2563eb] btn-interactive touch-target"
+            >
+              Calculate Now
+            </Link>
+          </div>
         </nav>
       </div>
     </header>

@@ -46,7 +46,8 @@ export function ModeToggle({ mode, onChange, disabled = false }: ModeToggleProps
       aria-label="Select calculation mode"
       className={`
         relative inline-flex w-full md:w-auto
-        bg-[#1e1e2e] rounded-full p-1
+        bg-[#12121a] rounded-full p-1
+        ring-1 ring-white/[0.06]
         ${disabled ? "opacity-50 cursor-not-allowed" : ""}
       `}
       onKeyDown={handleKeyDown}
@@ -55,8 +56,8 @@ export function ModeToggle({ mode, onChange, disabled = false }: ModeToggleProps
       <div
         className="
           absolute top-1 bottom-1
-          bg-brand-purple rounded-full
-          transition-all duration-200 ease-out
+          bg-[#3b82f6] rounded-full
+          mode-toggle-pill
           pointer-events-none
         "
         style={{
@@ -80,8 +81,8 @@ export function ModeToggle({ mode, onChange, disabled = false }: ModeToggleProps
             text-sm font-medium
             rounded-full
             transition-colors duration-200
-            focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-background
-            ${mode === value ? "text-white" : "text-muted-foreground hover:text-foreground"}
+            focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12121a]
+            ${mode === value ? "text-white" : "text-[#94a3b8] hover:text-foreground"}
             ${disabled ? "cursor-not-allowed" : "cursor-pointer"}
           `}
         >

@@ -23,6 +23,7 @@ export function ResultList({ results, formatTime }: ResultListProps) {
           slot={slot}
           isBest={index === 0}
           formatTime={formatTime}
+          index={index}
         />
       ))}
     </div>

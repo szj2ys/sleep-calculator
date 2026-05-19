@@ -281,12 +281,13 @@ export function TimeInput({
         disabled={disabled}
         className={`
           w-full md:w-auto min-h-[44px] px-4 py-2
-          bg-muted rounded-lg
+          bg-[#12121a] rounded-lg
           text-foreground font-medium
-          border border-border
-          focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-background
+          border border-white/[0.06]
+          shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0f]
           transition-colors duration-200
-          ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:border-brand-purple/50"}
+          ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:border-[#3b82f6]/50"}
         `}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
@@ -301,8 +302,9 @@ export function TimeInput({
           aria-label="Time picker"
           className="
             absolute z-50 mt-2 p-4
-            bg-card border border-border rounded-lg shadow-lg
+            bg-[#12121a] border border-white/[0.06] rounded-xl shadow-xl
             min-w-[280px]
+            shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
           "
         >
           <div className="flex items-center justify-center gap-2 mb-4">
@@ -322,15 +324,16 @@ export function TimeInput({
                 onKeyDown={handleHourKeyDown}
                 className={`
                   w-16 h-12 text-center text-2xl font-bold
-                  bg-muted rounded-lg border border-border
+                  bg-[#0a0a0f] rounded-lg border border-white/[0.06]
                   text-foreground
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple
+                  shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]
                   min-h-[44px]
                 `}
                 aria-label="Hours"
                 disabled={disabled}
               />
-              <span className="text-2xl font-bold text-muted-foreground">:</span>
+              <span className="text-2xl font-bold text-[#94a3b8]">:</span>
               <input
                 ref={minuteInputRef}
                 type="text"
@@ -346,9 +349,10 @@ export function TimeInput({
                 onKeyDown={handleMinuteKeyDown}
                 className={`
                   w-16 h-12 text-center text-2xl font-bold
-                  bg-muted rounded-lg border border-border
+                  bg-[#0a0a0f] rounded-lg border border-white/[0.06]
                   text-foreground
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple
+                  shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]
                   min-h-[44px]
                 `}
                 aria-label="Minutes"
@@ -366,8 +370,8 @@ export function TimeInput({
                     px-3 py-1 min-h-[22px]
                     text-sm font-medium rounded
                     transition-colors duration-200
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple
-                    ${!timeState.isPM ? "bg-brand-purple text-white" : "bg-muted text-muted-foreground hover:text-foreground"}
+                    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]
+                    ${!timeState.isPM ? "bg-[#3b82f6] text-white" : "bg-[#0a0a0f] text-[#94a3b8] hover:text-foreground"}
                     ${disabled ? "cursor-not-allowed" : "cursor-pointer"}
                   `}
                   aria-pressed={!timeState.isPM}
@@ -382,8 +386,8 @@ export function TimeInput({
                     px-3 py-1 min-h-[22px]
                     text-sm font-medium rounded
                     transition-colors duration-200
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple
-                    ${timeState.isPM ? "bg-brand-purple text-white" : "bg-muted text-muted-foreground hover:text-foreground"}
+                    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]
+                    ${timeState.isPM ? "bg-[#3b82f6] text-white" : "bg-[#0a0a0f] text-[#94a3b8] hover:text-foreground"}
                     ${disabled ? "cursor-not-allowed" : "cursor-pointer"}
                   `}
                   aria-pressed={timeState.isPM}
@@ -401,12 +405,13 @@ export function TimeInput({
               disabled={disabled}
               className={`
                 w-full min-h-[44px] px-4 py-2
-                bg-muted rounded-lg
+                bg-[#0a0a0f] rounded-lg
                 text-foreground font-medium
-                border border-border
+                border border-white/[0.06]
+                shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
                 transition-colors duration-200
-                focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-card
-                ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:bg-brand-purple/20 hover:border-brand-purple/50"}
+                focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12121a]
+                ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:bg-[#3b82f6]/20 hover:border-[#3b82f6]/50"}
               `}
             >
               Now
@@ -422,12 +427,13 @@ export function TimeInput({
                 disabled={disabled}
                 className={`
                   min-h-[44px] px-3 py-2
-                  bg-muted rounded-lg
+                  bg-[#0a0a0f] rounded-lg
                   text-sm font-medium text-foreground
-                  border border-border
+                  border border-white/[0.06]
+                  shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
                   transition-colors duration-200
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-card
-                  ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:bg-brand-purple/20 hover:border-brand-purple/50"}
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12121a]
+                  ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:bg-[#3b82f6]/20 hover:border-[#3b82f6]/50"}
                 `}
               >
                 {preset.label}
@@ -435,7 +441,7 @@ export function TimeInput({
             ))}
           </div>
 
-          <div className="mt-4 text-center text-xs text-muted-foreground">
+          <div className="mt-4 text-center text-xs text-[#94a3b8]">
             Use arrow keys to adjust
           </div>
         </div>

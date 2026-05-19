@@ -151,32 +151,25 @@ export default function NapCalculator() {
     <>
       <Header />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          {/* Background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-purple/5 via-transparent to-transparent pointer-events-none" />
-
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-            <div className="text-center max-w-3xl mx-auto">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-purple/10 border border-brand-purple/20 mb-6">
-                <SunIcon className="w-4 h-4 text-brand-purple" />
-                <span className="text-sm font-medium text-brand-purple">
-                  Quick energy boost
-                </span>
+        {/* Hero Section - Asymmetric Layout */}
+        <section className="relative overflow-hidden py-20 md:py-28">
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              {/* Eyebrow Badge */}
+              <div className="eyebrow-badge mb-6">
+                <SunIcon className="w-4 h-4 text-[#3b82f6]" />
+                <span>Nap Timing Calculator</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-6">
-                Perfect{" "}
-                <span className="bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent">
-                  Nap
-                </span>{" "}
-                Calculator
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-none text-foreground mb-6">
+                Perfect
+                <br />
+                Nap Timing.
               </h1>
 
               {/* Description */}
-              <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg sm:text-xl text-[#94a3b8] leading-relaxed max-w-[65ch]">
                 Calculate the ideal nap duration to wake up refreshed. Choose a
                 quick power nap or a full sleep cycle.
               </p>
@@ -186,54 +179,56 @@ export default function NapCalculator() {
 
         {/* Calculator Section */}
         <section className="pb-16 sm:pb-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto">
-              {/* Calculator Card */}
-              <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/5">
-                {/* Nap Mode Selection */}
-                <div className="space-y-6">
-                  {/* Nap Now Button */}
-                  <div>
-                    <button
-                      type="button"
-                      onClick={handleNapNow}
-                      className={`
-                        w-full flex items-center justify-center gap-3
-                        px-6 py-4 rounded-xl
-                        font-medium text-lg
-                        transition-all duration-200
-                        focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-background
-                        ${
-                          mode === "now"
-                            ? "bg-brand-purple text-white shadow-lg shadow-brand-purple/25"
-                            : "bg-muted text-foreground hover:bg-brand-purple/20 border border-border"
-                        }
-                      `}
-                    >
-                      <ZapIcon className="w-5 h-5" />
-                      I want to nap now
-                    </button>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="relative">
-                    <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-border" />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              {/* Calculator Card - Double Bezel Design */}
+              <div className="card-bezel">
+                <div className="card-bezel-inner">
+                  {/* Nap Mode Selection */}
+                  <div className="space-y-6">
+                    {/* Nap Now Button */}
+                    <div>
+                      <button
+                        type="button"
+                        onClick={handleNapNow}
+                        className={`
+                          w-full flex items-center justify-center gap-3
+                          px-6 py-4 rounded-xl
+                          font-medium text-lg
+                          btn-interactive
+                          focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#12121a]
+                          ${
+                            mode === "now"
+                              ? "bg-[#3b82f6] text-white shadow-lg shadow-[#3b82f6]/25"
+                              : "bg-[#1e1e2e] text-foreground hover:bg-[#252532] border border-white/[0.06]"
+                          }
+                        `}
+                      >
+                        <ZapIcon className="w-5 h-5" />
+                        I want to nap now
+                      </button>
                     </div>
-                    <div className="relative flex justify-center text-sm">
-                      <span className="px-2 bg-card text-muted-foreground">or</span>
-                    </div>
-                  </div>
 
-                  {/* Wake Up By Input */}
-                  <div>
-                    <label className="block text-sm font-medium text-muted-foreground mb-3">
-                      I need to wake up by...
-                    </label>
-                    <TimeInput
-                      value={selectedTime}
-                      onChange={handleTimeChange}
-                    />
+                    {/* Divider */}
+                    <div className="relative">
+                      <div className="absolute inset-0 flex items-center">
+                        <div className="w-full border-t border-white/[0.06]" />
+                      </div>
+                      <div className="relative flex justify-center text-sm">
+                        <span className="px-2 bg-[#12121a] text-[#94a3b8]">or</span>
+                      </div>
+                    </div>
+
+                    {/* Wake Up By Input */}
+                    <div>
+                      <label className="block text-sm font-medium text-[#94a3b8] mb-3">
+                        I need to wake up by...
+                      </label>
+                      <TimeInput
+                        value={selectedTime}
+                        onChange={handleTimeChange}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -243,111 +238,129 @@ export default function NapCalculator() {
                 {results.length > 0 ? (
                   <div className="animate-fade-in">
                     <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
-                      <ClockIcon className="w-5 h-5 text-brand-purple" />
+                      <ClockIcon className="w-5 h-5 text-[#3b82f6]" />
                       {getResultsTitle()}
                     </h2>
 
-                    {/* Nap Results */}
+                    {/* Nap Results - Double Bezel Design */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {results.map((result, index) => (
                         <div
                           key={`${result.type}-${result.duration}`}
                           role="listitem"
-                          className={`
-                            relative p-4 rounded-xl
-                            bg-card border
-                            transition-all duration-300 ease-out
-                            animate-fade-in
-                            ${
-                              index === 0
-                                ? "border-purple-500/50 shadow-lg shadow-purple-500/10 scale-105 bg-gradient-to-br from-card via-card to-purple-500/5"
-                                : "border-border hover:border-purple-500/30 hover:shadow-md"
-                            }
-                          `}
+                          className="result-card"
                           style={{
                             animationDelay: `${index * 100}ms`,
                           }}
                         >
-                          {/* Best badge */}
-                          {index === 0 && (
-                            <div className="absolute -top-2 left-4 px-2 py-0.5 bg-gradient-to-r from-purple-500 to-blue-500 text-white text-xs font-semibold rounded-full shadow-sm">
-                              Best
-                            </div>
-                          )}
-
-                          {/* Type badge */}
-                          <div className="mb-2">
-                            <span
-                              className={`
-                                inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium
-                                ${
-                                  result.type === "Power Nap"
-                                    ? "bg-yellow-500/10 text-yellow-500"
-                                    : "bg-brand-purple/10 text-brand-purple"
-                                }
-                              `}
-                            >
-                              {result.type === "Power Nap" ? (
-                                <ZapIcon className="w-3 h-3" />
-                              ) : (
-                                <MoonIcon className="w-3 h-3" />
-                              )}
-                              {result.type}
-                            </span>
-                          </div>
-
-                          {/* Time display */}
+                          {/* Outer shell */}
                           <div
                             className={`
-                              font-bold tracking-tight text-foreground
-                              ${index === 0 ? "text-2xl" : "text-xl"}
+                              relative
+                              rounded-2xl p-1
+                              ring-1 ring-white/[0.06]
+                              shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]
+                              ${
+                                index === 0
+                                  ? "bg-gradient-to-br from-[#3b82f6]/20 via-[#12121a] to-[#12121a]"
+                                  : "bg-[#12121a]"
+                              }
                             `}
                           >
-                            {formatTime12h(result.time)}
-                          </div>
+                            {/* Inner core */}
+                            <div
+                              className={`
+                                relative
+                                bg-[#12121a]
+                                rounded-[calc(2rem-4px)]
+                                p-5
+                                ${index === 0 ? "shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]" : ""}
+                              `}
+                            >
+                              {/* Best badge */}
+                              {index === 0 && (
+                                <div className="absolute -top-3 left-5 px-2.5 py-0.5 bg-[#3b82f6] text-white text-xs font-semibold rounded-full shadow-sm">
+                                  Best
+                                </div>
+                              )}
 
-                          {/* Duration */}
-                          <div className="text-sm text-muted-foreground mt-1">
-                            {result.duration}
-                          </div>
+                              {/* Type badge */}
+                              <div className="mb-2">
+                                <span
+                                  className={`
+                                    inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium
+                                    ${
+                                      result.type === "Power Nap"
+                                        ? "bg-amber-500/10 text-amber-500"
+                                        : "bg-[#3b82f6]/10 text-[#3b82f6]"
+                                    }
+                                  `}
+                                >
+                                  {result.type === "Power Nap" ? (
+                                    <ZapIcon className="w-3 h-3" />
+                                  ) : (
+                                    <MoonIcon className="w-3 h-3" />
+                                  )}
+                                  {result.type}
+                                </span>
+                              </div>
 
-                          {/* Time window */}
-                          <div className="text-xs text-muted-foreground/70 mt-0.5">
-                            ±10 min
+                              {/* Time display */}
+                              <div
+                                className={`
+                                  font-bold tracking-tight text-foreground
+                                  ${index === 0 ? "text-2xl" : "text-xl"}
+                                `}
+                              >
+                                {formatTime12h(result.time)}
+                              </div>
+
+                              {/* Duration */}
+                              <div className="text-sm text-[#94a3b8] mt-1">
+                                {result.duration}
+                              </div>
+
+                              {/* Time window */}
+                              <div className="text-xs text-[#94a3b8]/70 mt-0.5">
+                                ±10 min
+                              </div>
+                            </div>
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    {/* Nap tip */}
-                    <div className="mt-6 p-4 rounded-xl bg-brand-purple/5 border border-brand-purple/10">
-                      <p className="text-sm text-muted-foreground">
-                        <span className="font-medium text-brand-purple">Tip:</span>{" "}
-                        {mode === "now" ? (
-                          <>
-                            Power naps (15-20 min) boost alertness without
-                            grogginess. A full cycle (90 min) includes deep sleep
-                            but may leave you groggy if interrupted.
-                          </>
-                        ) : (
-                          <>
-                            These times include the 14-minute average time it
-                            takes to fall asleep. Set your alarm accordingly!
-                          </>
-                        )}
-                      </p>
+                    {/* Nap tip - Double bezel design */}
+                    <div className="card-bezel mt-6">
+                      <div className="card-bezel-inner">
+                        <p className="text-sm text-[#94a3b8] leading-relaxed">
+                          <span className="font-medium text-[#3b82f6]">Tip:</span>{" "}
+                          {mode === "now" ? (
+                            <>
+                              Power naps (15-20 min) boost alertness without
+                              grogginess. A full cycle (90 min) includes deep sleep
+                              but may leave you groggy if interrupted.
+                            </>
+                          ) : (
+                            <>
+                              These times include the 14-minute average time it
+                              takes to fall asleep. Set your alarm accordingly!
+                            </>
+                          )}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 ) : (
                   /* Empty State */
                   <div className="text-center py-12">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-muted flex items-center justify-center">
-                      <SunIcon className="w-8 h-8 text-muted-foreground" />
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#12121a] flex items-center justify-center">
+                      <SunIcon className="w-8 h-8 text-[#94a3b8]" />
                     </div>
                     <h3 className="text-lg font-semibold text-foreground mb-2">
                       Plan your perfect nap
                     </h3>
-                    <p className="text-muted-foreground max-w-md mx-auto">
+                    <p className="text-[#94a3b8] max-w-md mx-auto leading-relaxed">
                       Choose to nap now or select when you need to wake up. We
                       will calculate the optimal nap times based on sleep
                       science.
@@ -360,7 +373,7 @@ export default function NapCalculator() {
               <div className="mt-8 text-center">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-brand-purple hover:text-brand-blue transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#3b82f6] hover:text-[#60a5fa] transition-colors duration-300"
                 >
                   <ArrowLeftIcon className="w-4 h-4" />
                   Back to sleep calculator

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nap Calculator | Perfect Power Nap & Full Cycle Timing",
+  title: "Nap Calculator — Power Nap Timing",
   description:
     "Calculate the ideal nap duration to wake up refreshed. Choose a quick 15-20 minute power nap or a full 90-minute sleep cycle. Based on sleep science.",
   keywords: [
@@ -14,13 +14,19 @@ export const metadata: Metadata = {
     "90 minute nap",
   ],
   alternates: {
-    canonical: "/nap",
+    canonical: "https://sleepcalculator.app/nap",
   },
   openGraph: {
-    title: "Nap Calculator | Perfect Power Nap & Full Cycle Timing",
+    title: "Nap Calculator — Power Nap Timing",
     description:
       "Calculate the ideal nap duration to wake up refreshed. Choose a quick 15-20 minute power nap or a full 90-minute sleep cycle.",
-    url: "/nap",
+    url: "https://sleepcalculator.app/nap",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nap Calculator — Power Nap Timing",
+    description:
+      "Calculate the ideal nap duration to wake up refreshed. Choose a quick 15-20 minute power nap or a full 90-minute sleep cycle.",
   },
 };
 
