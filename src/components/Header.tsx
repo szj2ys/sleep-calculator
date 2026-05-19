@@ -57,8 +57,10 @@ function XIcon({ className }: { className?: string }) {
 
 const navLinks = [
   { href: "/", label: "Calculator" },
-  { href: "/nap-calculator", label: "Nap Calculator" },
+  { href: "/nap", label: "Nap Calculator" },
   { href: "/about", label: "About" },
+  { href: "/tips", label: "Sleep Tips" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export function Header() {

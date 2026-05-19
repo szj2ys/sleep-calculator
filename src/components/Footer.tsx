@@ -3,9 +3,9 @@
 import Link from "next/link";
 
 const footerLinks = [
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms" },
   { href: "/about", label: "About" },
+  { href: "/tips", label: "Sleep Tips" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export function Footer() {
